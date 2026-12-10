@@ -1,45 +1,47 @@
-// Last updated: 8/11/2026, 9:03:00 PM
+// Last updated: 12/10/2026, 9:06:27 PM
 class Solution {
     public List<List<Integer>> threeSum(int[] nums) {
 
         List<List<Integer>> ans = new ArrayList<>();
-          
-          Arrays.sort(nums);  // SORT ARRAY
-          int n = nums.length;
 
-          for(int i=0; i<n; i++){  //FOR ITERATION FIXED ONE
+        Arrays.sort(nums);
+        int n = nums.length;
 
-            if(i>0 && nums[i] == nums[i-1]) //check duplicates in i
-            continue ;
-             int j = i+1;
-             int k = n-1;
+        for(int i =0; i<n-2; i++){
 
-             while(j<k){
+            if(i>0 && nums[i] == nums[i-1]){
+                continue;
+            }
+            
+            int left = i+1;
+            int right = n-1;
 
-                int sum = nums[i] + nums[j] + nums[k];
+            while(left < right){
+
+                int sum = nums[i] + nums[left] + nums[right];
 
                 if(sum == 0){
-                    ans.add(Arrays.asList(nums[i], nums[j], nums[k]));
+                    ans.add(Arrays.asList(nums[i], nums[left] , nums[right]));
 
-                    j++;
-                    k--;
+                    left++;
+                    right--;
 
-                    while(j<k && nums[j]== nums[j-1]) //AVOID SAME
-                    j++;
-
-                    while(j<k && nums[k] == nums[k+1])
-                    k--;
+                    while(left<right && nums[left] == nums[left-1]){
+                        left++;
+                    }
+                    while(left < right && nums[right] == nums[right+1]){
+                        right--;
+                    }
                 }
-                else if(sum< 0){
-                    j++;      //NEED BIGGER SUM
+                else if(sum < 0){
+                    left ++;
                 }
                 else{
-                    k--;      //NEED SMALLER SUM
+                    right--;
                 }
-
-             }
-          }
+            }
+        }
+           return ans;
         
-        return ans;
     }
 }
