@@ -1,32 +1,32 @@
-// Last updated: 8/11/2026, 9:02:17 PM
+// Last updated: 12/10/2026, 7:45:05 PM
 class Solution {
     public int[] sortedSquares(int[] nums) {
+        
 
         int n = nums.length;
-        int [] ans = new int[n];
+        int i = 0;
+        int j = n-1;
+        
+        int[] ans = new int[n];
+        int k = n-1;
 
-        int left =0;
-        int right = n-1;
-        int index = n-1;
+        while(i <= j){
 
-        while(left <= right ){
+            int left = nums[i] * nums[i];
+            int right = nums[j] * nums[j];
 
-            int leftsq = nums[left] * nums[left];
-            int rightsq = nums[right] * nums[right];
-
-            if(leftsq > rightsq){
-             ans[index] = leftsq;
-             left++;
-
+            if(left > right){
+               ans[k] = left;
+                i++;
             }
             else{
-                ans[index] = rightsq;
-                right--;
-              
+                ans[k] = right;
+                j--;
             }
-              index --;
+
+            k--;
         }
+
         return ans;
-        
     }
 }
