@@ -1,41 +1,36 @@
-// Last updated: 8/11/2026, 9:02:59 PM
+// Last updated: 12/12/2026, 3:21:10 PM
 class Solution {
     public int threeSumClosest(int[] nums, int target) {
+
+        Arrays.sort(nums);
+
+        int n = nums.length; 
+        int closest = nums[0] + nums[1] +nums[2];
         
-      Arrays.sort(nums); //1 : Sort the array
+        for(int i=0; i<n-2; i++){
+            
+            int left = i+1;
+            int right = n-1;
 
-      int n = nums.length;
+            while(left < right){
 
-      int closest = nums[0] + nums[1] + nums[2]; // 2: best sum for starting 
+                int sum = nums[i] + nums[left] + nums[right];
+            
+                if(Math.abs(target - sum) < Math.abs(target - closest)){
+                closest = sum;
+            }
 
-      for(int i=0; i<n-2; i++){
-
-       int j = i+1;
-       int h = n-1;
-
-       while(j < h){
-
-        int sum = nums[i] + nums[j] + nums[h];
-
-        // Update closest
-
-        if(Math.abs(sum-target) < Math.abs(closest-target)){
-            closest = sum;
+            if(sum == target){
+                return sum;
+            }
+            else if(sum < target){
+                left++;
+            }
+            else{
+                right--;
+            }
+            }
         }
-        //Move pointers
-
-        if(sum<target){
-            j++;
-        }
-        else if(sum>target){
-            h--;
-        }
-        else{
-            return sum; //exact match 
-        }
-       }
-      }
-      return closest;
-        
+        return closest;
     }
 }
