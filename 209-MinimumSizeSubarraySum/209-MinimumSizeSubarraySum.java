@@ -1,23 +1,30 @@
-// Last updated: 8/11/2026, 9:02:32 PM
+// Last updated: 12/16/2026, 11:09:14 PM
 class Solution {
     public int minSubArrayLen(int target, int[] nums) {
 
-        int left =0; //Window starting 
-        int sum =0; //current window sum
-        int minlen = Integer.MAX_VALUE; //minimum length of the subarray
+        int n = nums.length;
+        int low = 0;
+        int high = 0;
+        int sum = 0;
+        int minlen = Integer.MAX_VALUE;
 
-        for(int right =0; right<nums.length; right++){
-            sum +=nums[right];   // Adding new element 
+       //High start hua len tk gaya jb tk = or greater than target nhi mila
+        while(high < n){
 
-            //Shrink the window(jb tk hiring hori h)
+            sum+= nums[high]; //sum m high ki values add kr rhe h
 
-            while(sum >= target){
-                minlen = Math.min(minlen, right - left + 1);
+            while(sum >= target){ //to fire the elements
 
-                sum -=nums[left];
-                left++;
-            }      
+                int len = high - low + 1; //to find len of array
+                minlen = Math.min(minlen, len);
+                sum -=nums[low]; //noe array shrink krenge
+                low++;
+            }
+            high++;
         }
-        return (minlen == Integer.MAX_VALUE)?0:minlen;
+        if(minlen == Integer.MAX_VALUE){
+            return 0;
+        }
+        return minlen;
     }
 }
