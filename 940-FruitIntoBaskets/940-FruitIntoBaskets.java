@@ -1,32 +1,32 @@
-// Last updated: 8/11/2026, 9:02:18 PM
+// Last updated: 12/17/2026, 4:45:10 PM
 class Solution {
     public int totalFruit(int[] fruits) {
 
-        Map<Integer, Integer> ans = new HashMap<>();
+        HashMap<Integer, Integer> freq = new HashMap<>();
+        int n = fruits.length;
+        int low =0;
+        int maxlen = -1;
 
-        int left = 0;
-        int max = 0;
+        for(int high =0; high<n; high++){
+            int ch = fruits[high];
 
-        for(int right = 0 ; right< fruits.length; right++){
+            freq.put(ch, freq.getOrDefault(ch, 0 )+1);
 
-            ans.put(fruits[right], ans.getOrDefault(fruits[right], 0) + 1);
+            while(freq.size() > 2){
+                int leftchar = fruits[low];
 
-            // if size bada hua mtlb na hua 
+                freq.put(leftchar, freq.get(leftchar)-1);
 
-            while(ans.size() > 2){
-
-                ans.put(fruits[left], ans.get(fruits[left]) -1 );
-
-                if(ans.get(fruits[left]) == 0){
-                    ans.remove(fruits[left]);
+                if(freq.get(leftchar) == 0){
+                    freq.remove(leftchar);
                 }
-                left++ ;
+                low++;
             }
-            //Update max
-
-            max = Math.max(max, right - left + 1);
+           if(freq.size()<= 2){
+            int len = high - low + 1;
+            maxlen= Math.max(maxlen, len);
+           }
         }
-        return max;
-        
+        return maxlen;
     }
 }
