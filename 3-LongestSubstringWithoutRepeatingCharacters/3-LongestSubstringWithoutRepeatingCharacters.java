@@ -1,22 +1,22 @@
-// Last updated: 8/11/2026, 9:03:07 PM
+// Last updated: 12/18/2026, 8:52:35 PM
 class Solution {
     public int lengthOfLongestSubstring(String s) {
 
-      Set<Character>set = new HashSet<>();
-
+        HashMap<Character, Integer> map = new HashMap<>(); 
         int n = s.length();
         int left = 0;
-        int max = 0;
+        int maxlen = 0;
 
-        for(int right=0; right<n; right++){
-            while(set.contains(s.charAt(right))){
-                set.remove(s.charAt(left));
-                left++;
-            }
-            set.add(s.charAt(right));
-            max = Math.max(max, right - left + 1);
+        for(int right = 0; right <n; right++){
+            char ch = s.charAt(right); //ADD krte rhenge character
 
+         //1. kya character map m hai ? 2.char nikala and dekh ki vo >= hai left se toh shrink kro.
+            if(map.containsKey(ch) && map.get(ch) >= left){
+                left = map.get(ch) + 1;
+                }
+                map.put(ch, right);
+               maxlen = Math.max(maxlen, right - left + 1); 
         }
-        return max;
+        return maxlen;
     }
 }
