@@ -1,29 +1,28 @@
-// Last updated: 8/11/2026, 9:02:26 PM
+// Last updated: 12/18/2026, 10:35:24 PM
 class Solution {
     public int characterReplacement(String s, int k) {
 
-        int [] freq = new int[26];   
+        int[] freq = new int[256];
+        int n = s.length();
         int left = 0;
-        int res=0;
         int maxfreq = 0;
+        int maxlen = 0;
 
-        for(int right = 0; right < s.length(); right++){
+        for(int right = 0; right<n; right++){
+            char ch = s.charAt(right);
 
-            // step 1: current char ko store kiya and uska count badhao
-         freq[s.charAt(right) - 'A']++;
+            freq[ch - 'A']++;
+            maxfreq = Math.max(maxfreq, freq[ch - 'A']);
 
-            // Step 2: update max
-            maxfreq = Math.max(maxfreq, freq[s.charAt(right) - 'A']);
+            int changes = (right - left + 1) - maxfreq; //Kitne change chiye hume
 
-             // step 3: agar window invalid ho jaye → shrink
-             while((right - left + 1) - maxfreq > k){
+            if(changes > k){ //agr changes zada krne h jitne kr skte h usse toh shrink
+
                 freq[s.charAt(left) - 'A']--;
                 left ++;
-             }
-             res = Math.max(res, right-left+1);
-
-        }
-        return res;
-        
+            }
+            maxlen = Math.max(maxlen, right-left+1);
+        } 
+     return maxlen;   
     }
 }
